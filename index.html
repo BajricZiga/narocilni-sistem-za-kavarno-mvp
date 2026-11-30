@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Kavarna – naročila</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5f0;
+      --surface: #fff;
+      --text: #25231f;
+      --muted: #77736b;
+      --line: #e9e5dc;
+      --accent: #315c45;
+      --accent-dark: #244735;
+      --soft: #edf2ed;
+      --danger: #a33b32;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(100% - 32px, 760px); margin: 0 auto; padding: 26px 0 48px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px; }
+    .brand { font-size: 1.35rem; font-weight: 750; letter-spacing:-.04em; }
+    .brand span { color:var(--accent); }
+    .tabs { display:flex; gap:6px; background:#ebe8e0; padding:4px; border-radius:12px; }
+    .tab { border:0; background:transparent; color:var(--muted); padding:8px 12px; border-radius:9px; font-size:.9rem; }
+    .tab.active { background:var(--surface); color:var(--text); box-shadow:0 1px 3px #0000000c; }
+    h1 { font-size:clamp(1.7rem, 6vw, 2.2rem); letter-spacing:-.05em; margin:0 0 6px; }
+    .sub { margin:0 0 22px; color:var(--muted); }
+    .menu { display:grid; gap:12px; }
+    .item { background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:16px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .item h3 { margin:0 0 4px; font-size:1rem; }
+    .item p { margin:0; color:var(--muted); font-size:.92rem; }
+    .price { font-weight:650; white-space:nowrap; margin-top:9px; }
+    .add { flex:none; border:0; border-radius:10px; padding:10px 14px; color:white; background:var(--accent); font-weight:650; }
+    .add:active, .primary:active { transform:translateY(1px); }
+    .cart { margin-top:24px; padding:19px; border-radius:16px; background:var(--surface); border:1px solid var(--line); }
+    .cart-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    h2 { margin:0; font-size:1.15rem; letter-spacing:-.025em; }
+    .count { color:var(--muted); font-size:.88rem; }
+    .empty { color:var(--muted); padding:12px 0; }
+    .cart-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+    .cart-row:last-of-type { border-bottom:0; }
+    .cart-name { font-weight:550; }
+    .cart-detail { color:var(--muted); font-size:.88rem; }
+    .qty { display:flex; align-items:center; gap:10px; }
+    .qty button { width:30px; height:30px; border:1px solid var(--line); background:white; border-radius:8px; font-size:1rem; }
+    .total { display:flex; justify-content:space-between; padding-top:14px; margin-top:8px; border-top:1px solid var(--line); font-weight:750; }
+    .form-row { display:grid; grid-template-columns:1fr 1.4fr; gap:10px; margin-top:16px; }
+    .field label { display:block; font-size:.85rem; font-weight:650; margin-bottom:7px; }
+    .field input { width:100%; min-width:0; border:1px solid var(--line); border-radius:10px; background:white; padding:12px; color:var(--text); }
+    .primary { width:100%; margin-top:12px; border:0; border-radius:11px; background:var(--accent); color:white; padding:14px; font-weight:700; }
+    .primary:hover, .add:hover { background:var(--accent-dark); }
+    .notice { margin-top:12px; color:var(--accent); font-size:.92rem; min-height:1.3em; }
+    .hidden { display:none !important; }
+    .orders { display:grid; gap:12px; margin-top:18px; }
+    .order { background:white; border:1px solid var(--line); border-radius:14px; padding:16px; }
+    .order-top { display:flex; justify-content:space-between; gap:10px; margin-bottom:10px; }
+    .order-table { font-weight:750; }
+    .order-time { color:var(--muted); font-size:.83rem; }
+    .order ul { margin:0; padding-left:19px; color:#4e4a43; }
+    .order-total { text-align:right; font-weight:700; margin-top:10px; }
+    .no-orders { background:white; border:1px solid var(--line); border-radius:14px; padding:20px; color:var(--muted); }
+    .clear { border:0; background:transparent; color:var(--danger); padding:8px 0; font-size:.9rem; }
+    @media (max-width:520px) {
+      .wrap { width:min(100% - 24px, 760px); padding-top:18px; }
+      header { align-items:flex-start; flex-direction:column; }
+      .tabs { width:100%; }
+      .tab { flex:1; }
+      .item { padding:14px; }
+      .add { padding:10px 12px; }
+      .form-row { grid-template-columns:1fr; }
+      .cart { padding:15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">KAVARNA <span>.</span></div>
+      <nav class="tabs" aria-label="Pogled">
+        <button class="tab active" id="guestTab" type="button">Meni</button>
+        <button class="tab" id="staffTab" type="button">Naročila osebja</button>
+      </nav>
+    </header>
+
+    <section id="guestView">
+      <h1>Meni</h1>
+      <p class="sub">Izberite izdelke in oddajte naročilo za svojo mizo.</p>
+      <div class="menu" id="menu"></div>
+
+      <section class="cart" aria-labelledby="cartTitle">
+        <div class="cart-head">
+          <h2 id="cartTitle">Košarica</h2>
+          <span class="count" id="cartCount">0 izdelkov</span>
+        </div>
+        <div id="cartItems"><div class="empty">Košarica je prazna.</div></div>
+        <div class="total"><span>Skupaj</span><span id="total">0,00 €</span></div>
+        <div class="form-row">
+          <div class="field">
+            <label for="tableNumber">Številka mize</label>
+            <input id="tableNumber" type="number" min="1" step="1" inputmode="numeric" placeholder="npr. 4">
+          </div>
+          <div class="field">
+            <label for="note"> </label>
+            <input id="note" type="text" value=" " aria-label=" " disabled hidden>
+          </div>
+        </div>
+        <button class="primary" id="orderButton" type="button">Naroči</button>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="staffView" class="hidden">
+      <h1>Prejeta naročila</h1>
+      <p class="sub">Seznam naročil z izdelki in številko mize.</p>
+      <div id="orders" class="orders"></div>
+      <button class="clear" id="clearOrders" type="button">Počisti seznam naročil</button>
+    </section>
+  </main>
+
+  <script>
+    // Vzorčni meni. Naročila se v tej samostojni datoteki shranjujejo lokalno v brskalniku.
+    const products = [
+      { id: 1, name: "Espresso", description: "Kratka, močna kava", price: 1.50 },
+      { id: 2, name: "Kava z mlekom", description: "Espresso z mlekom", price: 1.80 },
+      { id: 3, name: "Cappuccino", description: "Espresso, mleko in pena", price: 2.20 },
+      { id: 4, name: "Čaj", description: "Izbira klasičnih čajev", price: 1.80 },
+      { id: 5, name: "Voda", description: "0,5 l", price: 1.30 },
+      { id: 6, name: "Sveže stisnjen sok", description: "Pomaranča", price: 3.20 }
+    ];
+
+    const cart = new Map();
+    const money = value => value.toLocaleString("sl-SI", { style: "currency", currency: "EUR" });
+    const menuEl = document.getElementById("menu");
+    const cartItemsEl = document.getElementById("cartItems");
+
+    function renderMenu() {
+      menuEl.innerHTML = products.map(product => `
+        <article class="item">
+          <div>
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <div class="price">${money(product.price)}</div>
+          </div>
+          <button class="add" type="button" data-add="${product.id}">Dodaj</button>
+        </article>
+      `).join("");
+    }
+
+    function renderCart() {
+      const entries = [...cart.entries()];
+      const quantity = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      const total = entries.reduce((sum, [id, qty]) => {
+        return sum + products.find(p => p.id === id).price * qty;
+      }, 0);
+
+      document.getElementById("cartCount").textContent = `${quantity} ${quantity === 1 ? "izdelek" : "izdelkov"}`;
+      document.getElementById("total").textContent = money(total);
+
+      if (!entries.length) {
+        cartItemsEl.innerHTML = '<div class="empty">Košarica je prazna.</div>';
+        return;
+      }
+
+      cartItemsEl.innerHTML = entries.map(([id, qty]) => {
+        const product = products.find(p => p.id === id);
+        return `
+          <div class="cart-row">
+            <div>
+              <div class="cart-name">${product.name}</div>
+              <div class="cart-detail">${money(product.price)} × ${qty}</div>
+            </div>
+            <div class="qty">
+              <button type="button" aria-label="Odstrani en ${product.name}" data-minus="${id}">−</button>
+              <span>${qty}</span>
+              <button type="button" aria-label="Dodaj en ${product.name}" data-plus="${id}">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    menuEl.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const id = Number(button.dataset.add);
+      cart.set(id, (cart.get(id) || 0) + 1);
+      document.getElementById("notice").textContent = "Izdelek je dodan v košarico.";
+      renderCart();
+    });
+
+    cartItemsEl.addEventListener("click", event => {
+      const plus = event.target.closest("[data-plus]");
+      const minus = event.target.closest("[data-minus]");
+      if (plus) {
+        const id = Number(plus.dataset.plus);
+        cart.set(id, (cart.get(id) || 0) + 1);
+      }
+      if (minus) {
+        const id = Number(minus.dataset.minus);
+        const next = (cart.get(id) || 0) - 1;
+        if (next <= 0) cart.delete(id); else cart.set(id, next);
+      }
+      renderCart();
+    });
+
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem("kavarna-narocila") || "[]"); }
+      catch { return []; }
+    }
+    function saveOrders(orders) {
+      localStorage.setItem("kavarna-narocila", JSON.stringify(orders));
+    }
+
+    document.getElementById("orderButton").addEventListener("click", () => {
+      const table = Number(document.getElementById("tableNumber").value);
+      const notice = document.getElementById("notice");
+      if (!cart.size) {
+        notice.textContent = "Najprej dodajte izdelek v košarico.";
+        return;
+      }
+      if (!Number.isInteger(table) || table < 1) {
+        notice.textContent = "Vnesite veljavno številko mize.";
+        document.getElementById("tableNumber").focus();
+        return;
+      }
+
+      const items = [...cart.entries()].map(([id, qty]) => {
+        const product = products.find(p => p.id === id);
+        return { name: product.name, quantity: qty, unitPrice: product.price };
+      });
+      const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+      const orders = getOrders();
+      orders.unshift({
+        id: Date.now(),
+        table,
+        items,
+        total,
+        createdAt: new Date().toISOString()
+      });
+      saveOrders(orders);
+
+      cart.clear();
+      renderCart();
+      document.getElementById("tableNumber").value = "";
+      notice.textContent = "Naročilo je oddano.";
+    });
+
+    function renderOrders() {
+      const orders = getOrders();
+      const el = document.getElementById("orders");
+      if (!orders.length) {
+        el.innerHTML = '<div class="no-orders">Trenutno ni prejetih naročil.</div>';
+        return;
+      }
+      el.innerHTML = orders.map(order => {
+        const time = new Date(order.createdAt).toLocaleString("sl-SI", {
+          day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+        });
+        return `
+          <article class="order">
+            <div class="order-top">
+              <span class="order-table">Miza ${order.table}</span>
+              <span class="order-time">${time}</span>
+            </div>
+            <ul>${order.items.map(item => `<li>${item.quantity} × ${item.name}</li>`).join("")}</ul>
+            <div class="order-total">${money(order.total)}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function showView(view) {
+      const guest = view === "guest";
+      document.getElementById("guestView").classList.toggle("hidden", !guest);
+      document.getElementById("staffView").classList.toggle("hidden", guest);
+      document.getElementById("guestTab").classList.toggle("active", guest);
+      document.getElementById("staffTab").classList.toggle("active", !guest);
+      if (!guest) renderOrders();
+    }
+    document.getElementById("guestTab").addEventListener("click", () => showView("guest"));
+    document.getElementById("staffTab").addEventListener("click", () => showView("staff"));
+    document.getElementById("clearOrders").addEventListener("click", () => {
+      if (confirm("Ali želite počistiti vsa naročila?")) {
+        saveOrders([]);
+        renderOrders();
+      }
+    });
+
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
